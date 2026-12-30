@@ -1,13 +1,14 @@
 {
   "name": "doge-dev-skills",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "🐕 much discovery. very software. such code review. wow.",
   "author": {
     "name": "Cassiano Diniz"
   },
-  "repository": "https://github.com/cassianodiniz/doge-dev-skills",
+  "repository": "https://github.com/cassianodiniz/Doge-code",
   "keywords": [
     "codex",
+    "claude-code",
     "software-development",
     "design-docs",
     "code-review"
@@ -29,5 +30,5 @@
     "composerIconDark": "./assets/doge-dark.png"
   },
   "skills": "./skills",
-  "homepage": "https://github.com/cassianodiniz/doge-dev-skills#readme"
+  "homepage": "https://github.com/cassianodiniz/Doge-code#readme"
 }
