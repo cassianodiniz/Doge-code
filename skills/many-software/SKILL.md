@@ -1,6 +1,6 @@
 ---
-name: very-software
-description: 'Desenvolvimento de funcionalidades guiado por especificação: fixa o que precisa ser verdade e deixa livre como construir. Um plano revisado por um humano, que um subagente novo tenta quebrar antes da aprovação; depois a construção, uma fatia vertical por vez, cada uma com seu commit; por fim, uma revisão por um subagente novo e uma passada de correção. Use quando o usuário disser "very-software", "planejar funcionalidade", "especificar funcionalidade", "construir este plano", "revisar este trabalho", "plan feature", "specify feature", "build this plan" ou "review this work". NÃO use para documentos de design sem ligação com uma funcionalidade, análise de decomposição de arquitetura ou trabalho que já tem lista de tarefas ou checklist para executar.'
+name: many-software
+description: 'Desenvolvimento de funcionalidades guiado por especificação: fixa o que precisa ser verdade e deixa livre como construir. Um plano revisado por um humano, que um subagente novo tenta quebrar antes da aprovação; depois a construção, uma fatia vertical por vez, cada uma com seu commit; por fim, uma revisão por um subagente novo e uma passada de correção. Use quando o usuário disser "many-software", "planejar funcionalidade", "especificar funcionalidade", "construir este plano", "revisar este trabalho", "plan feature", "specify feature", "build this plan" ou "review this work". NÃO use para documentos de design sem ligação com uma funcionalidade, análise de decomposição de arquitetura ou trabalho que já tem lista de tarefas ou checklist para executar.'
 disable-model-invocation: true
 license: CC-BY-4.0
 metadata:
@@ -8,7 +8,7 @@ metadata:
   version: '3.4.0'
 ---
 
-# very-software
+# many-software
 
 Fixe o que precisa ser verdade. Deixe a construção livre. Faça alguém que não construiu olhar o resultado.
 
