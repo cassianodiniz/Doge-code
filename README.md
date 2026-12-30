@@ -10,7 +10,7 @@
 
 <p align="center">🐕 smart shibe. many code. such programmin. amaze software. wow.</p>
 
-Duas skills em português para o Codex.
+Duas skills em português para o Claude Code e o Codex.
 
 | Quando usar | Skill | O que ela faz |
 | --- | --- | --- |
@@ -19,11 +19,56 @@ Duas skills em português para o Codex.
 
 ## Instalação pelo GitHub
 
-No Codex, abra **Plugins**, adicione o catálogo `cassianodiniz/doge-dev-skills` e escolha **Doge much code**. É preciso ter acesso ao repositório privado.
+O repositório é privado. Antes de instalar em um computador novo, entre na sua conta do GitHub nele:
 
-Se as duas skills já aparecem pelos atalhos locais, use os atalhos para evitar entradas duplicadas.
+```bash
+gh auth login
+gh auth setup-git
+```
+
+### Claude Code
+
+```bash
+claude plugin marketplace add cassianodiniz/Doge-code
+claude plugin install doge-dev-skills@doge-dev-skills
+```
+
+Abra uma sessão nova e use `/doge-dev-skills:much-discovery` ou `/doge-dev-skills:very-software`.
+
+Para atualizar:
+
+```bash
+claude plugin marketplace update doge-dev-skills
+claude plugin update doge-dev-skills@doge-dev-skills
+```
+
+### Codex
+
+```bash
+codex plugin marketplace add cassianodiniz/Doge-code
+codex plugin add doge-dev-skills@doge-dev-skills
+```
+
+Abra uma sessão nova e use `$much-discovery` ou `$very-software`.
+
+Para atualizar:
+
+```bash
+codex plugin marketplace upgrade doge-dev-skills
+codex plugin add doge-dev-skills@doge-dev-skills
+```
+
+### Atalhos locais
+
+Se as duas skills já aparecem por atalhos locais, use só os atalhos ou só o plugin. Os dois juntos criam entradas duplicadas.
+
+### Nova versão
+
+Ao mudar uma skill, aumente `version` nos três manifestos: `plugin.json`, `.codex-plugin/plugin.json` e `.claude-plugin/plugin.json`. Sem isso, o Claude Code não entrega a mudança a quem já instalou.
 
 ## Exemplo
+
+No Codex, use `$`. No Claude Code, troque `$` por `/doge-dev-skills:`.
 
 > $much-discovery Quero que duas pessoas possam editar o mesmo arquivo. Que problemas precisamos resolver primeiro?
 
@@ -31,7 +76,7 @@ Se as duas skills já aparecem pelos atalhos locais, use os atalhos para evitar 
 
 ## Créditos e licenças
 
-Estas duas skills são traduções e adaptações em português do [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), com novos nomes e ativação manual no Codex.
+Estas duas skills são traduções e adaptações em português do [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), com novos nomes e ativação manual.
 
 - **much-discovery** vem de [tlc-discover 0.10.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-discover).
 - **very-software** vem de [tlc-spec-lean 3.4.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-spec-lean), derivada de `tlc-spec-driven` de [Felipe Rodrigues](https://github.com/felipfr), `tlc-plan` e `tlc-implement`. A adaptação também ajusta o validador de planos e seus testes.

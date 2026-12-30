@@ -1,0 +1,15 @@
+{
+  "name": "doge-dev-skills",
+  "description": "Doge much code: skills em português para definir, planejar, construir e revisar software.",
+  "owner": {
+    "name": "Cassiano Diniz"
+  },
+  "plugins": [
+    {
+      "name": "doge-dev-skills",
+      "source": "./",
+      "description": "🐕 much discovery. very software. such code review. wow.",
+      "category": "development"
+    }
+  ]
+}
