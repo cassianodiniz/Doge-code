@@ -1,6 +1,6 @@
 {
   "name": "doge-dev-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "much discovery. very software. such code review. wow.",
   "author": {
     "name": "Cassiano Diniz"
@@ -26,5 +26,6 @@
     "logo": "./assets/doge.png",
     "composerIcon": "./assets/doge.png"
   },
-  "skills": "./skills"
+  "skills": "./skills",
+  "homepage": "https://github.com/cassianodiniz/doge-dev-skills#readme"
 }

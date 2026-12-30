@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "doge-dev-skills",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "much discovery. very software. such code review. wow.",
   "author": {
     "name": "Cassiano Diniz"
@@ -30,5 +30,6 @@
         "composerIcon": "./assets/doge.png"
       }
     }
-  }
+  },
+  "homepage": "https://github.com/cassianodiniz/doge-dev-skills#readme"
 }
