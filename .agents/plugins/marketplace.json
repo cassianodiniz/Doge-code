@@ -1,6 +1,6 @@
 {
   "name": "doge-dev-skills",
-  "interface": { "displayName": "doge-dev-skills" },
+  "interface": { "displayName": "Doge much code" },
   "plugins": [
     {
       "name": "doge-dev-skills",
