@@ -30,23 +30,23 @@ gh auth setup-git
 
 ```bash
 claude plugin marketplace add cassianodiniz/Doge-code
-claude plugin install doge-dev-skills@doge-dev-skills
+claude plugin install doge-code@doge-code
 ```
 
-Abra uma sessão nova e use `/doge-dev-skills:much-discovery` ou `/doge-dev-skills:very-software`.
+Abra uma sessão nova e use `/doge-code:much-discovery` ou `/doge-code:very-software`.
 
 Para atualizar:
 
 ```bash
-claude plugin marketplace update doge-dev-skills
-claude plugin update doge-dev-skills@doge-dev-skills
+claude plugin marketplace update doge-code
+claude plugin update doge-code@doge-code
 ```
 
 ### Codex
 
 ```bash
 codex plugin marketplace add cassianodiniz/Doge-code
-codex plugin add doge-dev-skills@doge-dev-skills
+codex plugin add doge-code@doge-code
 ```
 
 Abra uma sessão nova e use `$much-discovery` ou `$very-software`.
@@ -54,8 +54,8 @@ Abra uma sessão nova e use `$much-discovery` ou `$very-software`.
 Para atualizar:
 
 ```bash
-codex plugin marketplace upgrade doge-dev-skills
-codex plugin add doge-dev-skills@doge-dev-skills
+codex plugin marketplace upgrade doge-code
+codex plugin add doge-code@doge-code
 ```
 
 ### Atalhos locais
@@ -68,7 +68,7 @@ Ao mudar uma skill, aumente `version` nos três manifestos: `plugin.json`, `.cod
 
 ## Exemplo
 
-No Codex, use `$`. No Claude Code, troque `$` por `/doge-dev-skills:`.
+No Codex, use `$`. No Claude Code, troque `$` por `/doge-code:`.
 
 > $much-discovery Quero que duas pessoas possam editar o mesmo arquivo. Que problemas precisamos resolver primeiro?
 
