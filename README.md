@@ -14,8 +14,8 @@ Duas skills em português para o Claude Code e o Codex.
 
 | Quando usar | Skill | O que ela faz |
 | --- | --- | --- |
-| Você ainda está decidindo o que construir | [`$much-discovery`](skills/much-discovery/SKILL.md) | Define o problema, compara soluções e registra as decisões em um documento de design. |
-| Você já sabe qual funcionalidade quer | [`$very-software`](skills/very-software/SKILL.md) | Prepara um plano para aprovação, implementa em etapas e pede uma revisão independente. |
+| Você ainda está decidindo o que construir | [`$wow-discovery`](skills/wow-discovery/SKILL.md) | Define o problema, compara soluções e registra as decisões em um documento de design. |
+| Você já sabe qual funcionalidade quer | [`$many-software`](skills/many-software/SKILL.md) | Prepara um plano para aprovação, implementa em etapas e pede uma revisão independente. |
 
 ## Instalação pelo GitHub
 
@@ -33,7 +33,7 @@ claude plugin marketplace add cassianodiniz/Doge-code
 claude plugin install doge-code@doge-code
 ```
 
-Abra uma sessão nova e use `/doge-code:much-discovery` ou `/doge-code:very-software`.
+Abra uma sessão nova e use `/doge-code:wow-discovery` ou `/doge-code:many-software`.
 
 Para atualizar:
 
@@ -49,7 +49,7 @@ codex plugin marketplace add cassianodiniz/Doge-code
 codex plugin add doge-code@doge-code
 ```
 
-Abra uma sessão nova e use `$much-discovery` ou `$very-software`.
+Abra uma sessão nova e use `$wow-discovery` ou `$many-software`.
 
 Para atualizar:
 
@@ -70,15 +70,15 @@ Ao mudar uma skill, aumente `version` nos três manifestos: `plugin.json`, `.cod
 
 No Codex, use `$`. No Claude Code, troque `$` por `/doge-code:`.
 
-> $much-discovery Quero que duas pessoas possam editar o mesmo arquivo. Que problemas precisamos resolver primeiro?
+> $wow-discovery Quero que duas pessoas possam editar o mesmo arquivo. Que problemas precisamos resolver primeiro?
 
-> $very-software Planeje um aviso quando alguém tentar salvar uma versão desatualizada do arquivo.
+> $many-software Planeje um aviso quando alguém tentar salvar uma versão desatualizada do arquivo.
 
 ## Créditos e licenças
 
 Estas duas skills são traduções e adaptações em português do [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), com novos nomes e ativação manual.
 
-- **much-discovery** vem de [tlc-discover 0.10.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-discover).
-- **very-software** vem de [tlc-spec-lean 3.4.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-spec-lean), derivada de `tlc-spec-driven` de [Felipe Rodrigues](https://github.com/felipfr), `tlc-plan` e `tlc-implement`. A adaptação também ajusta o validador de planos e seus testes.
+- **wow-discovery** vem de [tlc-discover 0.10.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-discover).
+- **many-software** vem de [tlc-spec-lean 3.4.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-spec-lean), derivada de `tlc-spec-driven` de [Felipe Rodrigues](https://github.com/felipfr), `tlc-plan` e `tlc-implement`. A adaptação também ajusta o validador de planos e seus testes.
 
 As instruções das skills seguem a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Os scripts do Tech Leads Club seguem a [licença MIT](THIRD_PARTY_NOTICES.md).

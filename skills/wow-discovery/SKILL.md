@@ -1,6 +1,6 @@
 ---
-name: much-discovery
-description: 'Transforma uma ideia vaga em um documento de design (design doc) que define com clareza o problema de produto e a solução técnica. Use para explorar um projeto novo, planejar ou desenhar a solução de um projeto ou sistema de grande porte, ou quando alguém pedir um "design doc". NÃO use para funcionalidades ou projetos já bem definidos. Nesse caso, use very-software ou spec-driven.'
+name: wow-discovery
+description: 'Transforma uma ideia vaga em um documento de design (design doc) que define com clareza o problema de produto e a solução técnica. Use para explorar um projeto novo, planejar ou desenhar a solução de um projeto ou sistema de grande porte, ou quando alguém pedir um "design doc". NÃO use para funcionalidades ou projetos já bem definidos. Nesse caso, use many-software ou spec-driven.'
 disable-model-invocation: true
 license: CC-BY-4.0
 metadata:
@@ -8,7 +8,7 @@ metadata:
   version: 0.10.0
 ---
 
-# much-discovery
+# wow-discovery
 
 Descubra em que ponto o projeto realmente está. Entenda o problema. Decida se vale a pena resolvê-lo. Só então decida como.
 
@@ -238,7 +238,7 @@ Se a segunda solução já estiver descartada, não lhe dedique uma seção. Bas
 
 Registre **as decisões fundamentais de produto, contratos, modelo de dados e direção técnica, com as principais regras e fluxos**. Deixe para a spec de cada funcionalidade tudo o que ela puder deduzir dessas decisões. Aplique as cinco regras a seguir enquanto escreve.
 
-1. **Registre cada fato em um único lugar.** Tudo o que for difícil de reverter (o que a very-software chama de “porta de mão única”) fica em Decisões-chave. A fatia cita o código e o nome da decisão, como “D2 (um Payment por Invoice)”, e segue adiante. Identifique o registro ou a restrição que sustenta a regra uma única vez, em Dados da fatia que o cria.
+1. **Registre cada fato em um único lugar.** Tudo o que for difícil de reverter (o que a many-software chama de “porta de mão única”) fica em Decisões-chave. A fatia cita o código e o nome da decisão, como “D2 (um Payment por Invoice)”, e segue adiante. Identifique o registro ou a restrição que sustenta a regra uma única vez, em Dados da fatia que o cria.
 
    Se uma consequência exigir trabalho, identifique a fatia responsável. Essa fatia mostra a obrigação em Comportamento. Quem escreve a spec parte da fatia e pode deixar passar algo que só aparece na decisão. Uma consequência sem responsável pode acabar sem implementação ou ser implementada duas vezes.
 
