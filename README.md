@@ -6,9 +6,9 @@
   </picture>
 </p>
 
-<h1 align="center">Doge much code</h1>
+<h1 align="center">Doge amaze code</h1>
 
-<p align="center">🐕 much discovery. very software. such code review. wow.</p>
+<p align="center">🐕 smart shibe. many code. such programmin. amaze software. wow.</p>
 
 Duas skills em português para o Codex.
 
