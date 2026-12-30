@@ -1,10 +1,14 @@
 <p align="center">
-  <img src="assets/doge.png" width="256" alt="Doge programador de óculos em pixel art">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/doge-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="assets/doge.png">
+    <img src="assets/doge.png" width="256" alt="Doge programador em pixel art">
+  </picture>
 </p>
 
-# doge-dev-skills
+<h1 align="center">Doge much code</h1>
 
-much discovery. very software. such code review. wow.
+<p align="center">🐕 much discovery. very software. such code review. wow.</p>
 
 Duas skills em português para o Codex.
 
@@ -19,6 +23,11 @@ Duas skills em português para o Codex.
 
 > $very-software Planeje um aviso quando alguém tentar salvar uma versão desatualizada do arquivo.
 
-## Créditos
+## Créditos e licenças
 
-Traduções e adaptações em português de [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), com nomes inspirados no Doge. A skill `very-software` deriva de `tlc-spec-driven` de Felipe Rodrigues, `tlc-plan` e `tlc-implement`. As duas skills mantêm a licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+Estas duas skills são traduções e adaptações em português do [Tech Leads Club](https://github.com/tech-leads-club/agent-skills), com novos nomes e ativação manual no Codex.
+
+- **much-discovery** vem de [tlc-discover 0.10.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-discover).
+- **very-software** vem de [tlc-spec-lean 3.4.0](https://github.com/tech-leads-club/agent-skills/tree/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/packages/skills-catalog/skills/%28development%29/tlc-spec-lean), derivada de `tlc-spec-driven` de [Felipe Rodrigues](https://github.com/felipfr), `tlc-plan` e `tlc-implement`. A adaptação também ajusta o validador de planos e seus testes.
+
+As instruções das skills seguem a [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.pt-br). Os scripts do Tech Leads Club seguem a [licença MIT](THIRD_PARTY_NOTICES.md).
