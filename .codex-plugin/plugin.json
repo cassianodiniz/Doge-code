@@ -1,0 +1,30 @@
+{
+  "name": "doge-dev-skills",
+  "version": "1.0.0",
+  "description": "much discovery. very software. such code review. wow.",
+  "author": {
+    "name": "Cassiano Diniz"
+  },
+  "repository": "https://github.com/cassianodiniz/doge-dev-skills",
+  "keywords": [
+    "codex",
+    "software-development",
+    "design-docs",
+    "code-review"
+  ],
+  "interface": {
+    "displayName": "doge-dev-skills",
+    "shortDescription": "much discovery. very software.",
+    "longDescription": "Da ideia ao código em duas skills. much-discovery define o problema e desenha a solução. very-software planeja, implementa e revisa cada funcionalidade. wow.",
+    "developerName": "Cassiano Diniz",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": [
+      "Use much-discovery para transformar minha ideia em um documento de design.",
+      "Use very-software para planejar uma funcionalidade e definir os critérios de aceitação."
+    ],
+    "logo": "./assets/doge.png",
+    "composerIcon": "./assets/doge.png"
+  },
+  "skills": "./skills"
+}
