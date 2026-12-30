@@ -1,6 +1,6 @@
 {
-  "name": "doge-dev-skills",
-  "version": "1.2.0",
+  "name": "doge-code",
+  "version": "1.3.0",
   "description": "🐕 much discovery. very software. such code review. wow.",
   "author": {
     "name": "Cassiano Diniz"
@@ -14,7 +14,7 @@
     "code-review"
   ],
   "interface": {
-    "displayName": "Doge much code",
+    "displayName": "Doge code",
     "shortDescription": "🐕 much code. such review.",
     "longDescription": "🐕 much discovery. very software. such code review. wow. Use much-discovery para definir o problema e desenhar a solução. Com very-software, planeje, implemente e revise cada funcionalidade.",
     "developerName": "Cassiano Diniz",

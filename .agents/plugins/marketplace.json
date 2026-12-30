@@ -1,9 +1,9 @@
 {
-  "name": "doge-dev-skills",
-  "interface": { "displayName": "Doge much code" },
+  "name": "doge-code",
+  "interface": { "displayName": "Doge code" },
   "plugins": [
     {
-      "name": "doge-dev-skills",
+      "name": "doge-code",
       "source": { "source": "local", "path": "./" },
       "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
       "category": "Developer Tools"
