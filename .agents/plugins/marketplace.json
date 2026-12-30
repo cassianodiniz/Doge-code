@@ -1,0 +1,12 @@
+{
+  "name": "doge-dev-skills",
+  "interface": { "displayName": "doge-dev-skills" },
+  "plugins": [
+    {
+      "name": "doge-dev-skills",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Developer Tools"
+    }
+  ]
+}
