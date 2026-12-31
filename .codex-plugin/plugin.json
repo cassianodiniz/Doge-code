@@ -1,7 +1,7 @@
 {
   "name": "doge-code",
-  "version": "1.4.0",
-  "description": "🐕 wow discovery. many software. such code review. wow.",
+  "version": "1.5.0",
+  "description": "🐕 wow discovery. spec doge. build shibie review. wow.",
   "author": {
     "name": "Cassiano Diniz"
   },
@@ -16,13 +16,13 @@
   "interface": {
     "displayName": "Doge code",
     "shortDescription": "🐕 much code. such review.",
-    "longDescription": "🐕 wow discovery. many software. such code review. wow. Use wow-discovery para definir o problema e desenhar a solução. Com many-software, planeje, implemente e revise cada funcionalidade.",
+    "longDescription": "🐕 wow discovery. spec doge. build shibie review. wow. Use wow-discovery para definir o problema e desenhar a solução. Com spec-doge, planeje, implemente e revise cada funcionalidade. Use build-shibie-review para revisar uma PR e publicar o resultado no GitHub.",
     "developerName": "Cassiano Diniz",
     "category": "Developer Tools",
     "capabilities": [],
     "defaultPrompt": [
       "Use wow-discovery para transformar minha ideia em um documento de design.",
-      "Use many-software para planejar uma funcionalidade e definir os critérios de aceitação."
+      "Use spec-doge para planejar uma funcionalidade e definir os critérios de aceitação."
     ],
     "logo": "./assets/doge.png",
     "composerIcon": "./assets/doge.png",
