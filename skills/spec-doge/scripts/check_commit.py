@@ -46,10 +46,11 @@ import re
 import subprocess
 import sys
 
+from lean_config import plan_approved
+
 TYPES = ["feat", "fix", "refactor", "docs", "test", "style", "perf", "build", "ci", "chore"]
 HEADER_RE = re.compile(r"^(?P<type>\w+)(?:\((?P<scope>[^)]+)\))?(?P<bang>!)?: (?P<desc>.+)$")
 TRAILER_RE = re.compile(r"^\s*(co-authored-by|made-with)\s*:", re.IGNORECASE | re.MULTILINE)
-APPROVED_RE = re.compile(r"^\**\s*Approved\s*\**\s*:\s*\**\s*\d{4}-\d{2}-\d{2}\b", re.IGNORECASE)
 REVIEW_SENT_RE = re.compile(r"^\**\s*Review\s*:?\s*\**\s*:?\s*sent at\s+`?([0-9a-f]{4,40})`?", re.IGNORECASE)
 FIX_DONE_RE = re.compile(r"^\**\s*Fix pass\s*:?\s*\**\s*:?\s*done\b", re.IGNORECASE)
 
@@ -141,7 +142,7 @@ def next_steps(root):
         if not os.path.isfile(plan):
             continue
         lines, where = plan_lines(plan), "plan.md"
-        if not any(APPROVED_RE.match(s) for s in lines):
+        if not plan_approved(lines):
             continue
         sent = next((REVIEW_SENT_RE.match(s) for s in lines if REVIEW_SENT_RE.match(s)), None)
         fixed = any(FIX_DONE_RE.match(s) for s in lines)

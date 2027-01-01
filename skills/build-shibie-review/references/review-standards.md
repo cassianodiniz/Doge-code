@@ -59,17 +59,17 @@ Nesta análise, nunca reporte os itens abaixo.
 
 ## Análise C. Estrutura e manutenção
 
-Aprofunde esta análise. Dizer que o código poderia ser mais limpo ajuda pouco. Procure uma maneira de reorganizá-lo que preserve o comportamento e simplifique tanto a implementação que a solução pareça óbvia depois de pronta. Se puder eliminar a complexidade, dê prioridade a essa opção. Mesmo quando o código funciona, questione as mudanças que dificultam a manutenção do projeto.
+Aprofunde esta análise. Não pare em "isto poderia ser um pouco mais limpo". Procure uma maneira de reorganizá-lo que preserve o comportamento e simplifique tanto a implementação que a solução pareça óbvia depois de pronta. Quando houver um caminho para eliminar a complexidade em vez de reorganizá-la, defenda esse caminho com firmeza. Código que funciona e deixa a base de código mais bagunçada não ganha passe livre por funcionar.
 
 ### Critérios
 
-1. **Simplificação pela forma de abordar o problema (code judo).** Para cada mudança relevante, pergunte se outra forma de modelar o problema eliminaria fluxos inteiros, funções auxiliares, modos de operação ou camadas. Uma refatoração que apenas desloca a complexidade mantém a mesma quantidade de conceitos na cabeça de quem lê.
+1. **Simplificação pela forma de abordar o problema (code judo).** Para cada mudança relevante, pergunte se outra forma de modelar o problema eliminaria fluxos inteiros, funções auxiliares, modos de operação ou camadas. Uma refatoração que desloca a complexidade sem reduzir o número de conceitos que o leitor precisa manter em mente não é uma melhoria.
 2. **Tamanho dos arquivos.** Se a PR levar um arquivo de menos de 1.000 linhas para mais de 1.000, trate a mudança, em princípio, como um bloqueio por qualidade. Antes de cruzar esse limite, prefira extrair funções auxiliares, subcomponentes ou módulos. Abra exceção apenas quando houver uma justificativa estrutural convincente e o arquivo continuar claramente organizado.
 3. **Crescimento de código espaguete.** Condicionais improvisadas, casos especiais espalhados e ramificações pontuais em fluxos sem relação com a mudança indicam problemas de projeto. Trate-os como tal. Separe a lógica em uma abstração própria, uma máquina de estados, um objeto de política ou um módulo, sem emaranhar o fluxo existente.
 4. **Prefira o comportamento explícito.** Aponte mecanismos genéricos que escondem premissas simples sobre o formato dos dados, wrappers superficiais, abstrações que devolvem o que recebem e funções auxiliares que apenas repassam chamadas sem aumentar a clareza. Comportamentos frágeis ou difíceis de explicar prejudicam a qualidade mesmo quando funcionam.
 5. **Tipos e limites.** Questione campos opcionais sem necessidade, `unknown`, `any` e excesso de conversões de tipo quando um contrato mais claro resolveria o problema. Um valor alternativo que disfarça em silêncio uma condição mal definida indica que o contrato precisa ser explícito.
 6. **Camada responsável e reaproveitamento.** Procure regras específicas de uma funcionalidade em fluxos compartilhados, detalhes de implementação expostos por APIs e funções auxiliares que duplicam uma utilidade já existente. Esses desvios se acumulam na arquitetura. Leve a lógica ao pacote, serviço ou módulo que já responde por aquele conceito.
-7. **Coordenação e atomicidade.** Procure operações independentes executadas em sequência sem motivo e atualizações relacionadas que podem deixar o estado parcialmente alterado. Se houver uma estrutura mais simples e evidente, aponte a complexidade evitável na coordenação das operações. Evite micro-otimizações.
+7. **Coordenação e atomicidade.** Procure operações independentes executadas em sequência sem motivo e atualizações relacionadas que podem deixar o estado parcialmente alterado. Se houver uma estrutura mais simples e evidente, aponte a complexidade evitável na coordenação das operações. Não faça micro-otimizações.
 
 ### Perguntas para cada mudança relevante
 
@@ -79,9 +79,9 @@ Aprofunde esta análise. Dizer que o código poderia ser mais limpo ajuda pouco.
 - A abstração justifica sua existência ou apenas envolve outra chamada?
 - O diff introduziu conversões de tipo, campos opcionais ou estruturas improvisadas que escondem a condição que deveria ser sempre verdadeira?
 
-### Quando insistir em uma mudança estrutural
+### Escale agressivamente ao identificar
 
-Dê especial atenção aos casos em que outra abordagem eliminaria categorias inteiras de complexidade. Procure também os seguintes sinais.
+- Uma implementação complicada em que uma reformulação mais limpa eliminaria categorias inteiras de complexidade.
 
 - Um arquivo ultrapassa 1.000 linhas por causa da PR.
 - Novas condicionais entram em fluxos sem relação com a mudança. Booleanos de uso pontual, modos que admitem `null` ou flags complicam o fluxo existente.
@@ -104,7 +104,7 @@ Se o problema for estrutural, uma sugestão de trocar um nome é insuficiente. Q
 Trate os casos abaixo como bloqueios em princípio, a menos que a pessoa responsável pela PR os justifique.
 
 - Complexidade desnecessária que uma reformulação viável eliminaria.
-- Um arquivo que ultrapassa o limite de 1.000 linhas.
+- O cruzamento do limite de 1.000 linhas.
 - Ramificações improvisadas que complicam um fluxo existente.
 - Verificações de uma funcionalidade espalhadas pelo código compartilhado.
 - Uma abstração ou um wrapper sem necessidade, ou um contrato que exige muitas conversões de tipo.
@@ -153,7 +153,7 @@ Verifique com evidências cada afirmação específica da PR, como "corrige X", 
 1. Reformule a afirmação de modo que seja possível demonstrar que está errada. Indique a condição, o comportamento esperado e, se houver uma medida, o limite quantitativo.
 2. Procure na PR um teste que falhe sem a alteração e passe com ela, uma reprodução, um benchmark ou um link para uma issue com passos para reproduzir o problema.
 3. Se a evidência sustentar a afirmação, encerre a verificação sem registrar achado.
-4. Se faltar evidência, peça-a em uma pergunta. Use 🟠 quando o risco justificar e 🟡 nos demais casos. Evite afirmar que a alegação é falsa. Por exemplo, "A descrição diz que a condição de corrida foi corrigida. Qual teste cobre essa sequência de operações concorrentes?"
+4. Na ausência de evidência: o achado é uma pergunta que a solicita (🟠 quando o risco justificar, 🟡 caso contrário), nunca uma afirmação de que a alegação é falsa. Por exemplo, "A descrição diz que a condição de corrida foi corrigida. Qual teste cobre essa sequência de operações concorrentes?"
 5. Nunca escreva "verificado" ou "confirmado" sobre uma afirmação cuja evidência você não rastreou.
 
 ## Análise F. Verificações contornadas, duplicação e gambiarras

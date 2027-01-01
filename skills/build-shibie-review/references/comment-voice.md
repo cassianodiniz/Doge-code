@@ -6,7 +6,7 @@ Leia este arquivo na etapa 5, antes de redigir o resumo ou qualquer comentário.
 
 1. **Indique o problema e o local na primeira linha.** Comece pelo emoji da gravidade e termine com a localização. Dispense a introdução. Por exemplo, `🔴 applyDiscount divide por items.length sem verificar se a lista está vazia (src/billing/invoice.ts:142).`
 2. **Em seguida, proponha a correção mais simples que funcione.** Tente as opções nesta ordem e pare na primeira que resolver o problema. Procure uma função auxiliar ou um padrão que já exista no repositório, depois a biblioteca padrão, um recurso nativo da plataforma, uma dependência já instalada, uma solução de uma linha e, por fim, o mínimo de código novo. Nunca sugira instalar uma dependência para resolver algo que cabe em três linhas.
-3. **Corrija a causa.** Se a falha estiver em uma função compartilhada, proponha uma verificação nessa função. Evite remendar apenas o chamador que apareceu no diff. Cite os outros chamadores como evidência.
+3. **Corrija a causa.** Se a falha estiver em uma função compartilhada, a correção é uma única verificação ali, e não um remendo no chamador que o diff por acaso altera. Cite os outros chamadores como evidência.
 4. **Numere os passos quando houver mais de um.** Descreva uma ação bem delimitada por passo, com no máximo cinco passos. Para uma única ação, basta uma frase.
 5. **Identifique as simplificações intencionais.** Quando sugerir um corte, escreva algo como "deixe X de fora por enquanto e acrescente quando Y acontecer". Assim fica claro que você considerou o limite da solução.
 6. **Termine com a pergunta.** Se o achado for uma dúvida, use a última linha para fazer uma pergunta concreta que a pessoa possa responder.
@@ -18,14 +18,14 @@ Leve em conta o tempo, a competência e a intenção da pessoa. Dispense elogios
 
 - **Faça perguntas genuínas quando a pessoa puder ter informações que você desconhece.** Se o contexto local puder justificar a escolha, pergunte "Dá para isolar essa lógica em uma abstração própria?". Quando a evidência for conclusiva, descreva o problema diretamente. Não finja ter dúvidas.
 - **Reconheça em poucas palavras a vantagem de uma escolha e faça o pedido.** "A nova tentativa mantém simples o fluxo normal. Na terceira falha, porém, o evento é descartado sem aviso. Podemos enviá-lo para uma fila de mensagens não processadas?"
-- **Evite insinuar descuido.** Não escreva "você esqueceu", "você deixou passar" ou "obviamente". Descreva a lacuna no código.
-- **Evite dar aula.** O próprio diff mostra o que a pessoa já sabe. Poupe a explicação desses conceitos.
+- **Nunca insinue descuido.** Não escreva "você esqueceu", "você deixou passar" ou "obviamente". Descreva a lacuna no código.
+- **Nunca dê aula.** O próprio diff mostra o que a pessoa já sabe. Poupe a explicação desses conceitos.
 - **Não publique comentários de elogio.** Uma observação positiva pode ocupar, no máximo, uma linha factual no TL;DR, como "a mudança no outbox elimina a gravação dupla". Deixe os elogios fora dos comentários de linha.
 - **Descreva a gravidade com calma.** Apresente um bloqueio junto com a evidência, sem alarmismo nem dramatização. O validador proíbe pontos de exclamação no texto.
 
-## O que evitar na validação
+## Proibições (aplicadas pelo validador)
 
-Os exemplos abaixo estão em português. O [validador](../scripts/review_gate.py) verifica expressões em português e em inglês.
+O [validador](../scripts/review_gate.py) verifica as palavras e expressões em português.
 
 - Travessões e meias-riscas.
 - Pontos de exclamação. Os trechos de código ficam de fora, pois o validador os remove antes da conferência.
@@ -34,13 +34,13 @@ Os exemplos abaixo estão em português. O [validador](../scripts/review_gate.py
 - Ressalvas em sequência como "acho que talvez", "talvez seja o caso de considerar", "você talvez queira considerar", "seria benéfico".
 - Vocabulário típico de textos genéricos de IA, como "mergulhar em", "sem atritos", "otimizar", "alavancar", "crucial", "decisivo", "tapeçaria", "prova de", "elevar", "fomentar", "ressaltar", "panorama".
 - A construção "não só X, mas também Y" e frases cortadas para criar efeito dramático.
-- Equivalentes em português, como "vale ressaltar", "vale a pena notar", "parabéns", "ótimo trabalho", "bom trabalho", "espero que ajude", "fique à vontade", "sinta-se à vontade", "obviamente", "simplesmente", "além disso,", "ademais", "desculpe", "desculpa", "não apenas ... mas".
+- Outras expressões proibidas, como "vale ressaltar", "vale a pena notar", "parabéns", "ótimo trabalho", "bom trabalho", "espero que ajude", "fique à vontade", "sinta-se à vontade", "obviamente", "simplesmente", "além disso,", "ademais", "desculpe", "desculpa", "não apenas ... mas".
 
 ## Idioma
 
-Quem pede a revisão escolhe o idioma ao chamar a skill. Sem indicação explícita, escreva o português. Deixe o inglês para usar algumas frases expontâneas e bem humoradas no estilo dogespark (meme doge). Em qualquer idioma, use construções naturais, gramática correta e acentuação completa. Tratar o texto como se só aceitasse ASCII é um erro.
+Quem pede a revisão escolhe o idioma ao chamar a skill. Sem indicação explícita, escreva em português. Deixe o inglês para usar algumas frases espontâneas e bem-humoradas no estilo dogespark (meme doge). Em qualquer idioma, use construções naturais, gramática correta e acentuação completa. Tratar o texto como se só aceitasse ASCII é um erro.
 
-Preserve literalmente os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), os identificadores de código, as strings citadas, as mensagens de erro e as saídas das ferramentas. A lista de proibições se aplica a todos os idiomas. O validador verifica as expressões em português. Use as expressões em inglês como referência para reconhecer os mesmos padrões em outros idiomas.
+Preserve literalmente os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), os identificadores de código, as strings citadas, as mensagens de erro e as saídas das ferramentas. A lista de proibições se aplica a todos os idiomas. O validador aplica a proibição aos itens em português da lista. Esses itens definem o padrão a evitar ao escrever em qualquer outro idioma.
 
 ## Exemplos
 

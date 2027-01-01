@@ -21,7 +21,7 @@ Leia estas regras antes de começar. Elas têm prioridade sobre todas as outras 
 3. **Limite as observações menores.** Publique no máximo cinco comentários `nit` nas linhas do código. Informe no resumo quantos ficaram de fora. Se houver problemas estruturais, concentre a revisão nos poucos pontos relevantes que você consegue sustentar com segurança.
 4. **Deixe as verificações automáticas a cargo das ferramentas do projeto.** Execute primeiro os linters, os verificadores de tipos e os testes direcionados da etapa 1. Exclua dos comentários tudo o que essas ferramentas apontarem.
 5. **Valide cada comentário e o resumo.** Só publique depois que [`scripts/review_gate.py`](scripts/review_gate.py) terminar com código de saída 0. Não há exceções nem liberação manual.
-6. **Quem pede a revisão escolhe o idioma. Use por padrão o português. Deixe o inglês para usar algumas frases expontâneas e bem humoradas no estilo dogespark (meme doge).** Se o pedido indicar um idioma ("judge this PR in Portuguese", "revise em português"), escreva toda a revisão nesse idioma, com naturalidade, correção e acentuação completa. Nunca reduza o texto a ASCII. Sem pedido explícito, escreva em português. Preserve sempre os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), identificadores de código, textos citados literalmente e saídas das ferramentas.
+6. **Quem pede a revisão escolhe o idioma. Use por padrão o português. Deixe o inglês para usar algumas frases espontâneas e bem-humoradas no estilo dogespark (meme doge).** Se o pedido indicar um idioma ("judge this PR in Portuguese", "revise em português"), escreva toda a revisão nesse idioma, com naturalidade, correção e acentuação completa. Nunca reduza o texto a ASCII. Sem pedido explícito, escreva em português. Preserve sempre os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), identificadores de código, textos citados literalmente e saídas das ferramentas.
 7. **Reserve os tokens para o que exige julgamento.** Leia apenas o diff e os arquivos alterados. Para investigar um achado, consulte também, se necessário, as funções que chamam o código em questão ou que ele chama diretamente. Nunca carregue o repositório inteiro. Deixe a detecção por expressão regular para [`scripts/scan_bypasses.py`](scripts/scan_bypasses.py). Quando for possível detectar um problema de forma determinística, proponha uma regra de lint para reduzir o trabalho nas próximas revisões.
 8. **Faça a revisão completa na primeira rodada.** Apresente de uma só vez tudo o que já é visível na rodada 1. Nunca guarde um achado para depois. Comentários a conta-gotas tornam a revisão interminável. Nas rodadas seguintes, confira as correções e respeite as regras de encerramento descritas adiante.
 
@@ -202,7 +202,7 @@ A primeira rodada é exaustiva. Cada rodada seguinte deve ter um escopo menor pa
 
 **Achados contestados.** Ao receber uma justificativa, considere que a pessoa conhece o código de perto e pode ter razão. Se o argumento se sustentar do ponto de vista da qualidade do código, registre `declined-accepted` e encerre o assunto de vez. Caso contrário, apresente novas evidências uma única vez. Se o impasse persistir, marque o item como `open`, informe que a discussão seguirá fora da revisão e pare de levantar a mesma questão.
 
-**Limite de rodadas.** Até a terceira rodada, resolva cada pendência, converta-a de comum acordo em uma issue de acompanhamento ou encaminhe a discussão para fora da revisão. Nunca faça uma quarta rodada sobre o mesmo conjunto de achados.
+**Limite de rodadas.** Até a terceira rodada, cada achado ainda em aberto deve estar corrigido, convertido de comum acordo em uma issue de acompanhamento ou escalado para fora da thread. Nunca faça uma quarta rodada sobre o mesmo conjunto de achados.
 
 **Critério de aprovação.** Aprove assim que ficar claro que a PR melhora a qualidade geral do código, mesmo que ainda haja imperfeições. Um 🟡 pendente nunca impede APROVAR. Exigir polimento além do que prevê a tabela de gravidade extrapola o escopo da revisão.
 
@@ -230,7 +230,7 @@ O comentário fica na linha afetada, com a evidência `file:line` e a correção
 
 O pedido é "review this PR". A descrição afirma que a PR corrige uma condição de corrida no pool de workers. Nenhum teste exercita o pool.
 
-A análise E identifica a afirmação. Sem uma reprodução ou um teste, transforme o achado em uma pergunta 🟠. Peça um teste que falhe antes da correção e passe depois dela. Evite concluir que a correção está errada.
+A análise E identifica a afirmação. Não há reprodução nem teste; o achado se torna uma pergunta 🟠 que solicita um teste que primeiro falhe e depois passe, e não uma afirmação de que a correção está errada.
 
 ### Exemplo 4. Segunda rodada
 

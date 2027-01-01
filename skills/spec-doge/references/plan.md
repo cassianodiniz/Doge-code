@@ -35,7 +35,7 @@ Uma premissa entra em `## Assumptions` com o seu padrão, a justificativa e `Con
 
 Cada resposta entra no plano no mesmo turno em que chega, duas vezes: as palavras do usuário, literais, em `## Answers`; e o que elas mudam, que é um critério, uma linha de `Assumptions` com `y` ou um `AD-NNN`. Ligue cada parte de uma resposta (uma regra, um código, uma recusa, um valor) a um critério e cite esse critério na linha dela em `## Answers`. Uma parte sem critério é uma lacuna, nunca um resumo. O revisor lê as citações, não a sua leitura delas. Uma compactação preserva o arquivo, não o chat.
 
-**Pergunte o que nunca pode acontecer.** Uma vez por plano, antes dos critérios, pergunte "o que nunca pode acontecer?", com a sua própria lista como recomendação: dano a um usuário (um e-mail que ele não deveria receber, um acesso que não deveria ter, dados perdidos), ao negócio (uma cobrança, um token de que outro job precisa, um bloqueio pelo fornecedor) ou a um terceiro. Cada item é uma linha de `## Must never` com o mecanismo que o impede (uma verificação na camada testada, uma restrição ou uma porta de `Landing`) e com o critério cujo teste falha se o mecanismo sumir. Um dano sem mecanismo é uma pergunta, não uma linha. Use `None - user: "<palavras do usuário>"` só quando o usuário disse que nada pode dar errado.
+**Pergunte o que nunca pode acontecer.** Uma vez por plano, antes dos critérios, pergunte "o que nunca pode acontecer?", com a sua própria lista como recomendação: dano a um usuário (um e-mail que ele não deveria receber, um acesso que não deveria ter, dados perdidos), ao negócio (uma cobrança, um token de que outro job precisa, um bloqueio pelo fornecedor) ou a um terceiro. Cada item é uma linha de `## Must never` com o mecanismo que o impede (uma proteção na camada testada, uma restrição ou uma porta de `Landing`) e com o critério cujo teste falha se o mecanismo sumir. Um dano sem mecanismo é uma pergunta, não uma linha. Use `None - user: "<palavras do usuário>"` só quando o usuário disse que nada pode dar errado.
 
 ## Verifique o comportamento dos sistemas externos
 
@@ -117,7 +117,7 @@ Uma fonte vinculante vive em arquivos. Exporte cada frame ou estado, inclusive o
     - expired yesterday → 422; expires today at 23:59 → accepted; no expiry date → accepted
 ```
 
-**Uma única execução do teste precisa bastar para decidir o critério.** Um percentil, uma média ou um uptime é uma meta de serviço, não um critério. Separe: o comportamento é o critério, a meta vai para a observabilidade.
+**Uma única execução precisa bastar para decidir.** Um percentil, uma média ou um uptime é uma meta de serviço, não um critério. Separe: o comportamento é o critério, a meta vai para a observabilidade.
 
 **Uma garantia de que algo não vai acontecer precisa de um mecanismo.** "Uma nova tentativa não cria uma segunda assinatura" aponta para o código que a impõe, ou vira uma porta de `Landing`, e é uma linha de `## Must never`. Sem mecanismo, é uma pergunta.
 
@@ -137,7 +137,7 @@ Abra com uma frase sobre o que isto reaproveita em vez de duplicar, e uma sobre 
 
 **Estados**, quando uma entidade ou uma tela passa por estados: um `stateDiagram-v2` com cada transição e o que a dispara. Uma transição que falta aparece em um desenho e se esconde em uma lista de critérios. Uma entidade que a funcionalidade lê e não possui (uma filiação, uma presença, uma assinatura que um terceiro guarda) também é desenhada quando a funcionalidade decide com base no estado dela: todos os estados em que o dono pode colocá-la, inclusive os que a API dele esconde, e as transições que outra pessoa dispara (removida, recolocada, cancelada, reembolsada). Quando há linhas em `## External behavior` e nada que passe por estados, escreva `States: none - <por quê>`.
 
-**Changes underneath.** Uma tabela do que já existe e muda: um termo do domínio que muda de significado (diga que código decide com base nele hoje), dados armazenados (backfill, migrar na leitura ou nada) e cada leitor que vai ver os dados novos. Cada leitor citado ganha um critério ou uma linha em `Out of scope`. Código que isto muda e que outra coisa chama (um método, uma classe, um schema, um serializer, um argumento de job) é uma linha `shared code`: faça grep dele e cite todos os chamadores; cada chamador ganha um critério ou uma linha em `Out of scope`. `none - nothing existing changes` é uma resposta completa; uma linha que falta é um grep que ninguém rodou.
+**Changes underneath.** Uma tabela do que já existe e muda: um termo do domínio que muda de significado (diga quem decide com base nele hoje), dados armazenados (backfill, migrar na leitura ou nada) e cada leitor que vai ver os dados novos. Cada leitor citado ganha um critério ou uma linha em `Out of scope`. Código que isto muda e que outra coisa chama (um método, uma classe, um schema, um serializer, um argumento de job) é uma linha `shared code`: faça grep dele e cite todos os chamadores; cada chamador ganha um critério ou uma linha em `Out of scope`. `none - nothing existing changes` é uma resposta completa; uma linha que falta é um grep que ninguém rodou.
 
 Quando os dados armazenados mudam, o `erDiagram` também leva as restrições de mão única que `Landing` definiu.
 
@@ -225,7 +225,7 @@ Os títulos, os cabeçalhos de tabela, os rótulos em negrito e os valores fixos
 
 | Must never | Mechanism | Criterion |
 | --- | --- | --- |
-| <o dano, como o usuário o disse> | <a verificação, a restrição ou a porta que o impede> | <o critério cujo teste falha sem ela> |
+| <o dano, como o usuário o disse> | <a proteção, a restrição ou a porta que o impede> | <o critério cujo teste falha sem ela> |
 
 ## External behavior
 
@@ -254,7 +254,7 @@ sequenceDiagram
 
 | Front | What changes |
 | --- | --- |
-| domain | `<Name>` significava <x>, agora significa <y> - <que código decide com base nele hoje> |
+| domain | `<Name>` significava <x>, agora significa <y> - <quem decide com base nele hoje> |
 | stored data | <backfill agora / migrar na leitura / nada a migrar> |
 | readers | <a tela ou o job que mostra os dados novos> |
 | shared code | `<Class#method>` <o que muda> - chamadores (`grep -rn "<name>"`): `<path>`, `<path>`; ou none - nothing existing changes |

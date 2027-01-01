@@ -117,7 +117,6 @@ SHAPE_HINTS = (
 )
 CHANGES_RE = re.compile(r"changes underneath", re.IGNORECASE)
 CONFIRMED_RE = re.compile(r"^\W*y(es)?\b", re.IGNORECASE)
-CONFIRMED_CELL_RE = re.compile(r"^\W*(y(es)?|no?)\b", re.IGNORECASE)
 AD_ID_RE = re.compile(r"\bAD-\d{3,}\b")
 IMAGE_EXT = (".png", ".jpg", ".jpeg", ".webp", ".gif")
 
@@ -130,7 +129,7 @@ OPEN_WHO_RE = re.compile(r"^\W*(anyone|public|anonymous)\b", re.IGNORECASE)
 NONE_RE = re.compile(r"\b(none|nothing|n/a|single module)\b", re.IGNORECASE)
 VAGUE_RE = re.compile(
     r"\b(gracefully|properly|correctly|quickly|fast|slow|efficiently|reasonably|"
-    r"appropriately|as expected|user-friendly|robust)\b",
+    r"appropriately|as expected|user-friendly|robust|rapidamente|corretamente)\b",
     re.IGNORECASE,
 )
 HEADER_CELL_RE = re.compile(
@@ -323,9 +322,9 @@ def check_criteria(lines):
                 in_ac = False
             continue
         blanks = 0
-        m = re.match(r"^\s*\d+\.\s+(.*)$", ln)
+        m = CRITERION_ID_RE.match(ln)
         if m:
-            item = m.group(1).strip()
+            item = ln[m.end():].strip()
             if PLACEHOLDER_RE.match(item):
                 continue
             ac_count += 1
@@ -337,7 +336,13 @@ def check_criteria(lines):
                     f"L{i}: AC has SHALL but no EARS keyword (WHEN/WHILE/WHERE/IF or "
                     f"ubiquitous 'The … shall'): {item[:60]}"
                 )
-            vague = VAGUE_RE.search(item)
+            text = item
+            for j in range(i, len(lines)):
+                extra = lines[j]
+                if not re.match(r"^\s+\S", extra) or re.match(r"^\s*[-*+]\s", extra) or CRITERION_ID_RE.match(extra):
+                    break
+                text += " " + extra.strip()
+            vague = VAGUE_RE.search(re.sub(r'`[^`]*`|"[^"]*"|“[^”]*”', " ", text))
             if vague:
                 warnings.append(f"L{i}: AC uses '{vague.group(0)}' instead of a concrete value: {item[:60]}")
         # An indented bullet is a rule's example and stays inside the block.
@@ -398,8 +403,7 @@ def check_captures(lines, plan_path, binding):
             for f in sorted(os.listdir(cdir)):
                 if not f.lower().endswith(IMAGE_EXT) or ".running." in f:
                     continue
-                stem = f.split(".")[0]
-                if stem not in criteria_text:
+                if not re.search(r"(?<![\w.-])" + re.escape(f) + r"(?![\w-]|\.\w)", criteria_text):
                     errors.append(
                         f"no criterion cites the capture `{f}` - each screen's criterion names its "
                         "capture files, or the builder never aims at the picture"
@@ -672,7 +676,10 @@ def changes_underneath_rows(lines, shape):
 def check_break(raw, landing_has_doors):
     """A plan with a one-way door is broken by a fresh reader before a human approves it, in one round.
     The line records it; without it, nobody tried."""
-    line = next((m.group(1).strip() for m in (BREAK_LINE_RE.match(x.strip()) for x in raw) if m), None)
+    entries = [m.group(1).strip() for x in raw if (m := BREAK_LINE_RE.match(x.strip()))]
+    if len(entries) > 1:
+        return ["Duplicate Break the plan line"]
+    line = entries[0] if entries else None
     if line is None:
         return ["no `**Break the plan:**` line - run the break round and record it, or write "
                 "`not owed - <why>` when there is no third-party write and no door"]
@@ -688,6 +695,8 @@ def check_break(raw, landing_has_doors):
     if len(rounds) > 1:
         return [f"`**Break the plan:**` records {len(rounds)} rounds - there is one, before the questions; "
                 "what it leaves open goes to the user as a question"]
+    if rounds[0].group().split()[1] != "1":
+        return ["Break the plan: expected round 1"]
     for i, r in enumerate(rounds):
         seg = line[r.start(): rounds[i + 1].start() if i + 1 < len(rounds) else len(line)]
         crit = re.search(r"critical\s*:\s*(\d+)\s*-?\s*(.*)", seg, re.IGNORECASE)
@@ -719,6 +728,7 @@ def check_file(path):
     # Answers: each reply quoted, and each pointing at what carries it.
     b = present.get("Answers")
     if b is not None:
+        ids = criterion_ids(lines)
         body = [ln.strip() for ln in lines[b[0]:b[1]] if ln.strip().startswith("-")]
         for ln in body:
             if re.match(r"^-\s*none\b", ln, re.IGNORECASE):
@@ -727,6 +737,11 @@ def check_file(path):
                 errors.append(f"## Answers line has no quoted reply: {ln[:80]}")
             elif not re.search(r"criteri|AD-\d|Assumptions|Out of scope", ln, re.IGNORECASE):
                 errors.append(f"## Answers line names nothing that carries it (criteria, AD-NNN, Assumptions, Out of scope): {ln[:80]}")
+            tail = re.split(r'["”]', ln)[-1]
+            for refs in re.findall(r"\bcriteri(?:a|on)\s+(\d+[a-z]?(?:\s*,\s*\d+[a-z]?)*)", tail, re.I):
+                for ref in CITED_ID_RE.findall(refs):
+                    if ref.lower() not in ids:
+                        errors.append(f"## Answers: unknown criterion {ref}")
 
     # A y says a human confirmed it, so some quoted reply has to stand behind it.
     ab = present.get("Assumptions")
@@ -770,12 +785,13 @@ def check_file(path):
         unconfirmed = []
         for r in first_table(lines, b):
             cells = split_row(r)
-            if len(cells) >= 4 and cells[0] and not PLACEHOLDER_RE.match(cells[0]) \
-                    and re.match(r"^\W*n(o)?\b", cells[3], re.IGNORECASE):
+            if not cells[0] or PLACEHOLDER_RE.match(cells[0]):
+                continue
+            value = cells[3] if len(cells) >= 4 else ""
+            if value.lower() == "n":
                 unconfirmed.append(cells[0])
-            elif len(cells) >= 4 and cells[0] and not PLACEHOLDER_RE.match(cells[0]) \
-                    and not CONFIRMED_CELL_RE.match(cells[3]):
-                errors.append(f"assumption '{cells[0][:40]}' Confirmed reads '{cells[3][:20]}' - write `y` or `n`")
+            elif value.lower() != "y":
+                errors.append(f"assumption '{cells[0][:40]}' Confirmed reads '{value[:20]}' - write `y` or `n`")
         approved = any(re.match(r"^\**\s*Approved\s*\**\s*:", ln.strip(), re.IGNORECASE) and
                        re.search(r"\d{4}-\d{2}-\d{2}", ln) for ln in lines)
         for a in unconfirmed:

@@ -31,7 +31,7 @@ Escreva `.design/<name>.md`.
 
 <Apresente o design em três ou quatro ideias numeradas, uma linha por ideia.>
 
-**O que custaria caro errar** — <a decisão difícil de reverter e o custo de mudá-la depois>.
+**O que custaria caro errar** — <A porta e quanto custa mudá-la depois>.
 
 ## Contexto e problema
 
@@ -93,7 +93,7 @@ Escreva `.design/<name>.md`.
 
 <Descreva a outra solução em uma frase.>
 
-- **Por que não agora** — <a condição que hoje não se verifica>
+- **Por que não agora** — <A condição expressa no presente que não se verifica>
 - **Quando ela vence** — <o que precisaria passar a ser verdade>
 - **O que este design não suporta** — <o que exigiria uma reescrita>
 
