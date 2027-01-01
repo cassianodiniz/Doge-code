@@ -1,6 +1,6 @@
 # Tech Leads Club
 
-[Licença original](https://github.com/tech-leads-club/agent-skills/blob/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/LICENSE) dos scripts incluídos nas duas skills.
+[Licença original](https://github.com/tech-leads-club/agent-skills/blob/5f4930b79f6b9f2e7df76d4dc21376a88e95b5e0/LICENSE) dos scripts incluídos nas três skills.
 
 MIT License
 
