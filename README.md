@@ -8,7 +8,7 @@
 
 <h1 align="center">Doge code</h1>
 
-<p align="center">🐕 smart shibe. many code. such programmin. amaze software. wow.</p>
+<p align="center">🐕 smart shibie. many code. sniff sniff. such programmin. amaze software. wow.</p>
 
 Três skills em português para o Claude Code e o Codex.
 
