@@ -76,7 +76,7 @@ As duas que se escondem melhor são o formato do erro (decidido por quem escreve
 
 ## Escreva os critérios em EARS
 
-As palavras-chave (`WHEN`, `THEN`, `SHALL`, `IF`, `WHILE`, `WHERE`) ficam em inglês. Em um critério de tela, mantenha também `SHALL show`, `display`, `render` ou `hide`: é assim que os scripts o reconhecem.
+As palavras-chave (`WHEN`, `THEN`, `SHALL`, `IF`, `WHILE`, `WHERE`) ficam em inglês. Em um critério de tela, mantenha também `SHALL show`, `display`, `render` ou `hide`: é a convenção desta skill.
 
 | Padrão | Template | Use para |
 | --- | --- | --- |
@@ -182,8 +182,8 @@ dar errado:
   cancelada, escondida da API;
 - código existente que o plano muda e um chamador que ele não cita.
 
-Devolva APENAS achados críticos (dano a um usuário, dados perdidos, acesso concedido ou removido por
-engano, uma porta de mão única fechada do jeito errado, o pedido não entregue) ou de alto impacto (um
+Devolva APENAS achados críticos (dano a um usuário, dados perdidos, acesso concedido ou removido
+indevidamente, uma porta de mão única fechada do jeito errado, o pedido não entregue) ou de alto impacto (um
 resultado que o plano promete e que falha em um caso plausível). Nada de detalhes menores, de estilo,
 de "acrescente testes" ou de repetir o plano. Para cada um: o cenário passo a passo, a linha do plano
 que ele quebra e a evidência, que é arquivo:linha, a documentação ou o que você rodou. "Nada crítico"

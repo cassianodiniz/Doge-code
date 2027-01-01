@@ -66,7 +66,7 @@ Quem registra que a passada aconteceu é a linha, não um commit posterior; assi
 
 Um achado em que a tela se afasta de uma captura vinculante, ou seja, toda linha `differs` do inventário, não é seu para manter: a captura é do usuário (regra 3). Corrija-o nesta passada ou, quando a correção exigir uma decisão (outro layout, mudança em uma tela compartilhada), pergunte ao usuário. Nunca o deixe como está com uma justificativa sua. Antes do commit, abra cada estado corrigido no tamanho da captura e confira você mesmo, mais uma vez, as linhas do inventário desse estado: uma correção que move um elemento costuma mover os vizinhos.
 
-Qualquer outro achado que seja decisão de produto vai para o usuário. Um achado do qual você discorda fica como está, com o seu motivo no relatório. Não há segunda revisão.
+Qualquer outro achado que seja decisão de produto vai para o usuário; se você discordar de um desses outros achados, ele fica como está, com o seu motivo no relatório. Não há segunda revisão.
 
 ## Relatório
 
