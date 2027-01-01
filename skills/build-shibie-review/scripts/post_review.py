@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 # invariant: refuse to POST if review_gate.py is non-zero so a failed lint cannot reach GitHub.
-# hazard: GitHub returns 422 on APPROVE/REQUEST_CHANGES of your own PR; fall back to COMMENT.
+# hazard: GitHub returns 422 on APROVAR/SOLICITAR_ALTERAÇÕES of your own PR; fall back to COMENTAR.
 import json
 import os
 import subprocess
 import sys
 import tempfile
+
+from review_gate import GITHUB_EVENTS, local_verdict
 
 
 def run(args):
@@ -35,7 +37,7 @@ def main():
         sys.exit(f"refusing to post, gate failed:\n{out}{err}")
 
     data = json.load(open(findings_path, encoding="utf-8"))
-    verdict = data["verdict"]
+    verdict = local_verdict(data["verdict"])
     body = data["summary"]
 
     pr = gh_json(["pr", "view", *pr_arg, "--json", "number,author"])
@@ -47,8 +49,8 @@ def main():
         sys.exit(f"gh api user failed: {err}")
 
     event = verdict
-    if me == author and verdict != "COMMENT":
-        event = "COMMENT"
+    if me == author and verdict != "COMENTAR":
+        event = "COMENTAR"
         body = (
             f"{body}\n\n---\n_Intended verdict: **{verdict}**. "
             f"Posted as a comment because GitHub does not allow {verdict} on the author's own PR._"
@@ -59,7 +61,7 @@ def main():
         for f in data["findings"]
         if f.get("severity") != "pre-existing" and f.get("line")
     ]
-    payload = {"body": body, "event": event, "comments": comments}
+    payload = {"body": body, "event": GITHUB_EVENTS[event], "comments": comments}
 
     with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as tmp:
         json.dump(payload, tmp, ensure_ascii=False)

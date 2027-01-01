@@ -158,7 +158,7 @@ Verifique com evidências cada afirmação específica da PR, como "corrige X", 
 
 ## Análise F. Verificações contornadas, duplicação e gambiarras
 
-Procure código que evita uma verificação, reimplementa uma solução existente ou disfarça um improviso como solução definitiva. Comece pelas ocorrências detectadas por `scan_bypasses.py` na etapa 1. Avalie cada uma e procure também os casos que expressões regulares deixam escapar.
+Procure código que evita uma verificação, reimplementa uma solução existente ou disfarça um improviso como solução definitiva. Comece pelas ocorrências detectadas por [`scan_bypasses.py`](../scripts/scan_bypasses.py) na etapa 1. Avalie cada uma e procure também os casos que expressões regulares deixam escapar.
 
 ### Verificações contornadas
 

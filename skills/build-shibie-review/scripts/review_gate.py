@@ -7,7 +7,12 @@ import unicodedata
 
 SEVERITIES = ("blocker", "should-fix", "nit", "pre-existing")
 EMOJI = {"blocker": "\U0001F534", "should-fix": "\U0001F7E0", "nit": "\U0001F7E1", "pre-existing": "\U0001F7E3"}
-VERDICTS = ("APPROVE", "COMMENT", "REQUEST_CHANGES")
+GITHUB_EVENTS = {
+    "APROVAR": "APPROVE",
+    "COMENTAR": "COMMENT",
+    "SOLICITAR_ALTERAÇÕES": "REQUEST_CHANGES",
+}
+VERDICTS = tuple(GITHUB_EVENTS)
 MAX_NITS = 5
 CAPS = {"blocker": (900, 10), "should-fix": (900, 10), "nit": (400, 10), "pre-existing": (900, 10)}
 
@@ -131,16 +136,24 @@ def check_summary(summary: str) -> list:
     return v
 
 
+def local_verdict(value):
+    # Arquivos findings.json antigos usam o evento do GitHub como veredito.
+    for verdict, event in GITHUB_EVENTS.items():
+        if value == event:
+            return verdict
+    return value
+
+
 def check_verdict(verdict: str, findings: list, carryover: dict) -> list:
     sevs = {f.get("severity") for f in findings}
     open_blockers = ("blocker" in sevs) or carryover.get("blocker", 0) > 0
     open_shouldfix = ("should-fix" in sevs) or carryover.get("should-fix", 0) > 0
     if open_blockers:
-        expected = "REQUEST_CHANGES"
+        expected = "SOLICITAR_ALTERAÇÕES"
     elif open_shouldfix:
-        expected = "COMMENT"
+        expected = "COMENTAR"
     else:
-        expected = "APPROVE"
+        expected = "APROVAR"
     if verdict != expected:
         return [f"VERDICT: '{verdict}' inconsistent with findings plus carryover, expected '{expected}'"]
     return []
@@ -177,7 +190,7 @@ def main() -> int:
         return 2
 
     violations = []
-    verdict = data.get("verdict")
+    verdict = local_verdict(data.get("verdict"))
     if verdict not in VERDICTS:
         violations.append(f"VERDICT: '{verdict}' not in {VERDICTS}")
     findings = data.get("findings")
@@ -200,8 +213,8 @@ def main() -> int:
     violations += check_round(round_n, data, findings, summary)
     if verdict in VERDICTS:
         violations += check_verdict(verdict, findings, carryover)
-        if verdict not in summary:
-            violations.append(f"SUMMARY: TL;DR must contain the verdict token '{verdict}' verbatim")
+        if data["verdict"] not in summary:
+            violations.append(f"SUMMARY: TL;DR must contain the verdict token '{data['verdict']}' verbatim")
 
     if violations:
         for x in violations:

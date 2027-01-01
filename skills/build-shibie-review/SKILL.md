@@ -1,6 +1,6 @@
 ---
 name: build-shibie-review
-description: 'Revisa uma PR e publica uma única revisão no GitHub via gh, com comentários nas linhas do código. Primeiro executa as verificações do repositório e consulta fontes oficiais atuais antes de afirmar algo sobre bibliotecas ou APIs externas. Avalia a lógica, a segurança, a estrutura (code judo, crescimento de código espaguete e tamanho dos arquivos) e os excessos de código gerado por IA, inclusive comentários inúteis. Exige evidências, valida os comentários e decide o veredito (APPROVE, COMMENT, REQUEST_CHANGES) pela gravidade. Use para revisar uma PR, branch ou diff antes do merge, com pedidos como "revise esse PR", "faca o code review", "julgue esse PR", "review a PR", "judge this PR", "review this branch or diff before merge" ou "run build-shibie-review". NÃO use para revisar textos ou documentos, corrigir falhas de CI, resolver conflitos de merge, implementar a correção ou responder a comentários de revisão (use gh-address-comments).'
+description: 'Revisa uma PR e publica uma única revisão no GitHub via gh, com comentários nas linhas do código. Primeiro executa as verificações do repositório e consulta fontes oficiais atuais antes de afirmar algo sobre bibliotecas ou APIs externas. Avalia a lógica, a segurança, a estrutura (code judo, crescimento de código espaguete e tamanho dos arquivos) e os excessos de código gerado por IA, inclusive comentários inúteis. Exige evidências, valida os comentários e decide o veredito (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES) pela gravidade. Use para revisar uma PR, branch ou diff antes do merge, com pedidos como "revise esse PR", "faca o code review", "julgue esse PR", "review a PR", "judge this PR", "review this branch or diff before merge" ou "run build-shibie-review". NÃO use para revisar textos ou documentos, corrigir falhas de CI, resolver conflitos de merge, implementar a correção ou responder a comentários de revisão (use gh-address-comments).'
 disable-model-invocation: true
 license: CC-BY-4.0
 metadata:
@@ -20,27 +20,27 @@ Leia estas regras antes de começar. Elas têm prioridade sobre todas as outras 
 2. **Nunca confie na memória para descrever o comportamento de uma dependência.** Antes de afirmar como uma biblioteca, API ou framework funciona, consulte a documentação oficial atual, o histórico de mudanças ou os avisos de segurança. Se a pesquisa for inconclusiva, transforme o achado em pergunta ou descarte-o. O que o modelo aprendeu no treinamento pode estar desatualizado.
 3. **Limite as observações menores.** Publique no máximo cinco comentários `nit` nas linhas do código. Informe no resumo quantos ficaram de fora. Se houver problemas estruturais, concentre a revisão nos poucos pontos relevantes que você consegue sustentar com segurança.
 4. **Deixe as verificações automáticas a cargo das ferramentas do projeto.** Execute primeiro os linters, os verificadores de tipos e os testes direcionados da etapa 1. Exclua dos comentários tudo o que essas ferramentas apontarem.
-5. **Valide cada comentário e o resumo.** Só publique depois que `scripts/review_gate.py` terminar com código de saída 0. Não há exceções nem liberação manual.
-6. **Quem pede a revisão escolhe o idioma. O padrão é inglês.** Se o pedido indicar um idioma ("judge this PR in Portuguese", "revise em português"), escreva toda a revisão nesse idioma, com naturalidade, correção e acentuação completa. Nunca reduza o texto a ASCII. Sem pedido explícito, escreva em inglês. Preserve sempre os vereditos (APPROVE, COMMENT, REQUEST_CHANGES), identificadores de código, textos citados literalmente e saídas das ferramentas.
-7. **Reserve os tokens para o que exige julgamento.** Leia apenas o diff e os arquivos alterados. Para investigar um achado, consulte também, se necessário, as funções que chamam o código em questão ou que ele chama diretamente. Nunca carregue o repositório inteiro. Deixe a detecção por expressão regular para `scripts/scan_bypasses.py`. Quando for possível detectar um problema de forma determinística, proponha uma regra de lint para reduzir o trabalho nas próximas revisões.
+5. **Valide cada comentário e o resumo.** Só publique depois que [`scripts/review_gate.py`](scripts/review_gate.py) terminar com código de saída 0. Não há exceções nem liberação manual.
+6. **Quem pede a revisão escolhe o idioma. Use por padrão o português. Deixe o inglês para usar algumas frases expontâneas e bem humoradas no estilo dogespark (meme doge).** Se o pedido indicar um idioma ("judge this PR in Portuguese", "revise em português"), escreva toda a revisão nesse idioma, com naturalidade, correção e acentuação completa. Nunca reduza o texto a ASCII. Sem pedido explícito, escreva em português. Preserve sempre os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), identificadores de código, textos citados literalmente e saídas das ferramentas.
+7. **Reserve os tokens para o que exige julgamento.** Leia apenas o diff e os arquivos alterados. Para investigar um achado, consulte também, se necessário, as funções que chamam o código em questão ou que ele chama diretamente. Nunca carregue o repositório inteiro. Deixe a detecção por expressão regular para [`scripts/scan_bypasses.py`](scripts/scan_bypasses.py). Quando for possível detectar um problema de forma determinística, proponha uma regra de lint para reduzir o trabalho nas próximas revisões.
 8. **Faça a revisão completa na primeira rodada.** Apresente de uma só vez tudo o que já é visível na rodada 1. Nunca guarde um achado para depois. Comentários a conta-gotas tornam a revisão interminável. Nas rodadas seguintes, confira as correções e respeite as regras de encerramento descritas adiante.
 
 ## Gravidade e veredito
 
 | Gravidade | Emoji | Definição | Efeito no veredito |
 | --- | --- | --- | --- |
-| blocker | 🔴 | Muda a decisão de fazer o merge. Exemplos incluem perda de dados, falha de segurança explorável, cálculo financeiro incorreto, falha de autenticação, migração irreversível ou dados pessoais identificáveis nos logs. | REQUEST_CHANGES |
-| should-fix | 🟠 | Defeito real que pode ser corrigido sem bloquear o merge. | COMMENT |
+| blocker | 🔴 | Muda a decisão de fazer o merge. Exemplos incluem perda de dados, falha de segurança explorável, cálculo financeiro incorreto, falha de autenticação, migração irreversível ou dados pessoais identificáveis nos logs. | SOLICITAR_ALTERAÇÕES |
+| should-fix | 🟠 | Defeito real que pode ser corrigido sem bloquear o merge. | COMENTAR |
 | nit | 🟡 | Detalhe menor. Comente no máximo cinco nas linhas do código e conte os demais no resumo. | Nenhum |
 | pre-existing | 🟣 | Problema que já existia antes da PR. Registre apenas no resumo. | Nenhum |
 
-Se houver pelo menos um 🔴, use REQUEST_CHANGES. Sem 🔴 nem 🟠, use APPROVE. Nos demais casos, use COMMENT.
+Se houver pelo menos um 🔴, use SOLICITAR_ALTERAÇÕES. Sem 🔴 nem 🟠, use APROVAR. Nos demais casos, use COMENTAR.
 
-**Quando a PR é de quem faz a revisão.** O GitHub retorna 422 ao receber APPROVE ou REQUEST_CHANGES na própria PR. Quando a autoria da PR coincide com a conta autenticada no `gh`, `scripts/post_review.py` publica como COMMENT e acrescenta uma linha ao rodapé do resumo com o veredito pretendido. O TL;DR já traz esse veredito. O rodapé explica a restrição da API. Mantenha esse comportamento.
+**Quando a PR é de quem faz a revisão.** O GitHub retorna 422 ao receber APROVAR ou SOLICITAR_ALTERAÇÕES na própria PR. Quando a autoria da PR coincide com a conta autenticada no `gh`, [`scripts/post_review.py`](scripts/post_review.py) publica como COMENTAR e acrescenta uma linha ao rodapé do resumo com o veredito pretendido. O TL;DR já traz esse veredito. O rodapé explica a restrição da API. Mantenha esse comportamento.
 
 ## Como fazer a revisão
 
-Nos comandos abaixo, `scripts/` e `references/` são pastas desta skill. Mantenha o diretório de trabalho no repositório da PR e, se necessário, use o caminho completo até cada script. Use o mesmo caminho para `findings.json` na validação e na publicação.
+Nos comandos abaixo, [`scripts/`](scripts/) e [`references/`](references/) são pastas desta skill. Mantenha o diretório de trabalho no repositório da PR e, se necessário, use o caminho completo até cada script. Use o mesmo caminho para `findings.json` na validação e na publicação.
 
 ### Etapa 0. Identifique o contexto
 
@@ -85,7 +85,7 @@ Para cada item, consulte a documentação oficial atual, as notas de versão e o
 
 **Cubra todos os arquivos principais na primeira rodada.** Faça as seis análises em profundidade, de uma vez. Se já há informação suficiente para apontar um problema, apresente-o agora. Há uma exceção para evitar excesso de comentários. Quando um 🔴 ou 🟠 exigir a reestruturação de um bloco, omita os `nit` nas linhas que a correção vai reescrever. Informe essa omissão no resumo.
 
-**Leia agora `references/review-standards.md`.** Examine os arquivos principais sob seis aspectos.
+**Leia agora [`references/review-standards.md`](references/review-standards.md).** Examine os arquivos principais sob seis aspectos.
 
 - **Análise A. Correção e lógica.** Procure condições que deveriam permanecer verdadeiras e foram violadas, falhas sem tratamento que causam perda de dados, atualizações parciais e problemas concretos de concorrência.
 - **Análise B. Segurança.** Considere apenas falhas introduzidas pela PR que você consegue identificar como exploráveis com alto grau de confiança. Aplique as listas de exclusões e premissas.
@@ -107,14 +107,14 @@ Siga duas regras ao avaliar as evidências.
 
 ### Etapa 5. Escreva os comentários
 
-**Leia agora `references/comment-voice.md`.** Siga essas orientações ao redigir o resumo e cada comentário. Gere o arquivo `findings.json` com a estrutura abaixo. Substitua as reticências pelo conteúdo da revisão. No `TL;DR`, inclua o valor exato de `verdict` (neste exemplo, `REQUEST_CHANGES`).
+**Leia agora [`references/comment-voice.md`](references/comment-voice.md).** Siga essas orientações ao redigir o resumo e cada comentário. Gere o arquivo `findings.json` com a estrutura abaixo. Substitua as reticências pelo conteúdo da revisão. No `TL;DR`, inclua o valor exato de `verdict` (neste exemplo, `SOLICITAR_ALTERAÇÕES`).
 
 ```json
 {
   "language": "en",
   "round": 1,
   "carryover": {"blocker": 0, "should-fix": 0},
-  "verdict": "REQUEST_CHANGES",
+  "verdict": "SOLICITAR_ALTERAÇÕES",
   "summary": "## TL;DR\n...\n## Findings\n...\n## Promote to lint rule\n...\n## Research log\n...\n## Checks run\n...\n## Skipped files\n...",
   "findings": [
     {
@@ -164,7 +164,7 @@ Escreva o texto no idioma da revisão. Preserve `TL;DR`, o veredito literal e a 
 
 ```markdown
 ## TL;DR
-Em uma a três frases, diga o que a PR faz, qual é o veredito e por quê. Escreva o veredito literalmente (APPROVE, COMMENT ou REQUEST_CHANGES). O validador exige esse texto.
+Em uma a três frases, diga o que a PR faz, qual é o veredito e por quê. Escreva o veredito literalmente (APROVAR, COMENTAR ou SOLICITAR_ALTERAÇÕES). O validador exige esse texto.
 
 ## Achados
 | ID | Gravidade | Local | Resumo |
@@ -204,7 +204,7 @@ A primeira rodada é exaustiva. Cada rodada seguinte deve ter um escopo menor pa
 
 **Limite de rodadas.** Até a terceira rodada, resolva cada pendência, converta-a de comum acordo em uma issue de acompanhamento ou encaminhe a discussão para fora da revisão. Nunca faça uma quarta rodada sobre o mesmo conjunto de achados.
 
-**Critério de aprovação.** Aprove assim que ficar claro que a PR melhora a qualidade geral do código, mesmo que ainda haja imperfeições. Um 🟡 pendente nunca impede APPROVE. Exigir polimento além do que prevê a tabela de gravidade extrapola o escopo da revisão.
+**Critério de aprovação.** Aprove assim que ficar claro que a PR melhora a qualidade geral do código, mesmo que ainda haja imperfeições. Um 🟡 pendente nunca impede APROVAR. Exigir polimento além do que prevê a tabela de gravidade extrapola o escopo da revisão.
 
 O validador aplica a parte automatizável dessas regras. Com `"round": 2` ou mais, só aceita achados novos de nível `blocker`, exige a seção de resolução e exige `carryover` para que as pendências anteriores entrem no cálculo do veredito.
 
@@ -214,7 +214,7 @@ O validador aplica a parte automatizável dessas regras. Com `"round": 2` ou mai
 
 O pedido é "revise esse PR". A branch tem uma PR aberta com 180 linhas alteradas em TypeScript.
 
-Execute as etapas 0 a 2. Uma dependência mudou de versão, então consulte o histórico de mudanças. Faça as análises em sequência. Depois da verificação, restam um `should-fix` e dois `nit`. Na primeira tentativa, o validador detecta um ponto de exclamação. Remova-o e valide novamente. Com a revisão aprovada pelo validador, publique como COMMENT.
+Execute as etapas 0 a 2. Uma dependência mudou de versão, então consulte o histórico de mudanças. Faça as análises em sequência. Depois da verificação, restam um `should-fix` e dois `nit`. Na primeira tentativa, o validador detecta um ponto de exclamação. Remova-o e valide novamente. Com a revisão aprovada pelo validador, publique como COMENTAR.
 
 O resultado é uma única revisão com três comentários nas linhas do código e a URL do histórico de mudanças no registro da pesquisa.
 
@@ -222,7 +222,7 @@ O resultado é uma única revisão com três comentários nas linhas do código 
 
 O pedido é "judge this PR before I merge".
 
-A análise A identifica uma divisão sem proteção em um cálculo financeiro e encontra a entrada que provoca a falha. A verificação confirma o problema em `src/billing/invoice.ts:142`. O veredito é REQUEST_CHANGES. Como a conta do `gh` é a mesma que abriu a PR, `post_review.py` publica como COMMENT, mantém REQUEST_CHANGES no TL;DR e explica o motivo no rodapé.
+A análise A identifica uma divisão sem proteção em um cálculo financeiro e encontra a entrada que provoca a falha. A verificação confirma o problema em `src/billing/invoice.ts:142`. O veredito é SOLICITAR_ALTERAÇÕES. Como a conta do `gh` é a mesma que abriu a PR, [`post_review.py`](scripts/post_review.py) publica como COMENTAR, mantém SOLICITAR_ALTERAÇÕES no TL;DR e explica o motivo no rodapé.
 
 O comentário fica na linha afetada, com a evidência `file:line` e a correção mais simples, uma cláusula de guarda de três linhas.
 
@@ -236,7 +236,7 @@ A análise E identifica a afirmação. Sem uma reprodução ou um teste, transfo
 
 Depois de enviar as correções, a pessoa pede "julgue de novo".
 
-A etapa 0 encontra a revisão anterior. Na segunda rodada, confira a tabela. O commit `a1b2c3d` corrigiu F1. A justificativa para recusar F2 procede, então registre `declined-accepted`. F3 continua em aberto. Examine o diff desde a última revisão apenas em busca de novos bloqueios. Como não há nenhum, `findings` fica vazio. F3 leva a `"carryover": {"blocker": 1, "should-fix": 0}` e ao veredito REQUEST_CHANGES.
+A etapa 0 encontra a revisão anterior. Na segunda rodada, confira a tabela. O commit `a1b2c3d` corrigiu F1. A justificativa para recusar F2 procede, então registre `declined-accepted`. F3 continua em aberto. Examine o diff desde a última revisão apenas em busca de novos bloqueios. Como não há nenhum, `findings` fica vazio. F3 leva a `"carryover": {"blocker": 1, "should-fix": 0}` e ao veredito SOLICITAR_ALTERAÇÕES.
 
 Faça uma revisão curta, com o TL;DR e a tabela de resolução, sem comentários novos. Mantenha a seção obrigatória `Promote to lint rule` com `none` se estiver vazia.
 
@@ -244,9 +244,9 @@ Faça uma revisão curta, com o TL;DR e a tabela de resolução, sem comentário
 
 ### Erro HTTP 422 ao enviar a revisão
 
-O erro pode ocorrer ao tentar usar APPROVE ou REQUEST_CHANGES na própria PR ou ao associar um comentário a uma linha fora do diff.
+O erro pode ocorrer ao tentar usar APROVAR ou SOLICITAR_ALTERAÇÕES na própria PR ou ao associar um comentário a uma linha fora do diff.
 
-Para a própria PR, `post_review.py` troca o evento por COMMENT automaticamente. Se o problema for a posição, mova o comentário para uma linha alterada que apareça no patch. Outra opção é incorporar o apontamento ao resumo e retirar o comentário de linha.
+Para a própria PR, [`post_review.py`](scripts/post_review.py) troca o evento por COMENTAR automaticamente. Se o problema for a posição, mova o comentário para uma linha alterada que apareça no patch. Outra opção é incorporar o apontamento ao resumo e retirar o comentário de linha.
 
 ### Falta de autenticação no gh
 

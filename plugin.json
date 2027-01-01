@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "doge-code",
-  "version": "1.5.1",
+  "version": "1.5.2",
   "description": "🐕 wow discovery. spec doge. build shibie review. wow.",
   "author": {
     "name": "Cassiano Diniz"

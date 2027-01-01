@@ -1,6 +1,6 @@
 # Como escrever os comentários
 
-Leia este arquivo na etapa 5, antes de redigir o resumo ou qualquer comentário. Cabe a você aplicar os princípios de escrita. O script `scripts/review_gate.py` confere as regras que podem ser verificadas automaticamente. Quem escreveu o código agiu de boa-fé e precisa interromper o próprio trabalho para ler a revisão. Cada palavra desnecessária toma tempo dessa pessoa.
+Leia este arquivo na etapa 5, antes de redigir o resumo ou qualquer comentário. Cabe a você aplicar os princípios de escrita. O script [`scripts/review_gate.py`](../scripts/review_gate.py) confere as regras que podem ser verificadas automaticamente. Quem escreveu o código agiu de boa-fé e precisa interromper o próprio trabalho para ler a revisão. Cada palavra desnecessária toma tempo dessa pessoa.
 
 ## Estrutura
 
@@ -25,22 +25,22 @@ Leve em conta o tempo, a competência e a intenção da pessoa. Dispense elogios
 
 ## O que evitar na validação
 
-A lista mantém as expressões em inglês para que você reconheça os padrões ao escrever a revisão. O validador também verifica termos em português.
+Os exemplos abaixo estão em português. O [validador](../scripts/review_gate.py) verifica expressões em português e em inglês.
 
 - Travessões e meias-riscas.
 - Pontos de exclamação. Os trechos de código ficam de fora, pois o validador os remove antes da conferência.
-- Aberturas que anunciam o que você vai dizer, como "Let me", "I'll", "Looking at", "First,", "So,", "Sure".
-- Fechos e expressões de preenchimento como "hope this helps", "let me know", "feel free", "happy to", "it's worth noting", "note that", "just a heads up", "as you can see", "great job", "nice work", "kudos", "thanks for", "sorry", "apologies".
-- Ressalvas em sequência como "I think maybe", "perhaps consider", "you might want to consider", "it would be beneficial".
-- Vocabulário típico de textos genéricos de IA, como "delve", "seamless", "streamline", "leverage", "crucial", "pivotal", "tapestry", "testament to", "elevate", "foster", "underscore", "landscape".
-- A construção "not just X but Y" e frases cortadas para criar efeito dramático.
+- Aberturas que anunciam o que você vai dizer, como "Deixa eu", "Vou", "Olhando para", "Primeiro,", "Então,", "Claro".
+- Fechos e expressões de preenchimento como "espero ter ajudado", "me avise", "fique à vontade para", "terei prazer em", "vale destacar", "observe que", "só um aviso", "como você pode ver", "excelente trabalho", "belo trabalho", "meus parabéns", "obrigado por", "me desculpe", "peço desculpas".
+- Ressalvas em sequência como "acho que talvez", "talvez seja o caso de considerar", "você talvez queira considerar", "seria benéfico".
+- Vocabulário típico de textos genéricos de IA, como "mergulhar em", "sem atritos", "otimizar", "alavancar", "crucial", "decisivo", "tapeçaria", "prova de", "elevar", "fomentar", "ressaltar", "panorama".
+- A construção "não só X, mas também Y" e frases cortadas para criar efeito dramático.
 - Equivalentes em português, como "vale ressaltar", "vale a pena notar", "parabéns", "ótimo trabalho", "bom trabalho", "espero que ajude", "fique à vontade", "sinta-se à vontade", "obviamente", "simplesmente", "além disso,", "ademais", "desculpe", "desculpa", "não apenas ... mas".
 
 ## Idioma
 
-Quem pede a revisão escolhe o idioma ao chamar a skill. Sem indicação explícita, escreva em inglês. Em qualquer idioma, use construções naturais, gramática correta e acentuação completa. Tratar o texto como se só aceitasse ASCII é um erro.
+Quem pede a revisão escolhe o idioma ao chamar a skill. Sem indicação explícita, escreva o português. Deixe o inglês para usar algumas frases expontâneas e bem humoradas no estilo dogespark (meme doge). Em qualquer idioma, use construções naturais, gramática correta e acentuação completa. Tratar o texto como se só aceitasse ASCII é um erro.
 
-Preserve literalmente os vereditos (APPROVE, COMMENT, REQUEST_CHANGES), os identificadores de código, as strings citadas, as mensagens de erro e as saídas das ferramentas. A lista de proibições se aplica a todos os idiomas. O validador verifica as expressões em português. Use as expressões em inglês como referência para reconhecer os mesmos padrões em outros idiomas.
+Preserve literalmente os vereditos (APROVAR, COMENTAR, SOLICITAR_ALTERAÇÕES), os identificadores de código, as strings citadas, as mensagens de erro e as saídas das ferramentas. A lista de proibições se aplica a todos os idiomas. O validador verifica as expressões em português. Use as expressões em inglês como referência para reconhecer os mesmos padrões em outros idiomas.
 
 ## Exemplos
 
