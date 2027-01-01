@@ -9,7 +9,7 @@ Preencha a linha `**Review:**` do plano com `sent at <hash curto do HEAD>`. Depo
 `<spec>` é uma destas duas frases:
 
 - com plano: `O plano aprovado é .specs/features/<feature>/plan.md, e as capturas de design que ele cita estão em .specs/features/<feature>/captures/.`
-- sem plano: `Não há plano: a especificação é o pedido citado abaixo e as respostas do usuário às decisões de produto, citadas logo depois dele.`
+- sem plano: `Não há plano: a especificação é o pedido citado literalmente abaixo e as respostas do usuário às decisões de produto, citadas literalmente logo depois dele.`
 
 ```
 Outra pessoa implementou uma funcionalidade em <caminho do repositório> (branch <branch>). O pedido
@@ -22,18 +22,18 @@ conferir. No mínimo:
   construído, e não só os critérios: uma cláusula de uma resposta vincula tanto quanto o pedido;
 - para uma tela, abra o app rodando no tamanho de cada captura, leve-o a cada estado capturado e
   faça o inventário da captura: uma linha por coisa que ela desenha (cada texto, controle, ícone,
-  cor, borda, alinhamento, altura de linha e espaçamento, e o que cabe na janela), marcada `same` ou
+  cor, borda, alinhamento, altura de cada linha da interface e espaçamento, e o que cabe na janela), marcada `same` ou
   `differs`, com o que a tela rodando mostra no lugar. Uma diferença que a especificação aprova é
   anotada, não contada. Escreva as linhas na revisão, uma tabela por captura;
 - leia com mais rigor o código onde o comportamento costuma dar errado: desfazer e reverter,
   dinheiro e arredondamento, limites, as regras do código existente que a mudança precisa manter e
   cada linha de `## Must never`, em todos os caminhos.
 
-Procure comportamento errado, não testes fracos: não dê nota aos testes. Merece um probe a suspeita
+Procure comportamento errado, não testes fracos: não dê nota aos testes. Faça um único probe por suspeita
 de que dinheiro, estoque ou dados se perdem ou são informados errado, de que algo é recusado quando
 deveria passar ou passa quando deveria ser recusado, ou de que uma resposta citada foi descumprida.
 Um probe é um teste ou uma requisição descartável, guardado em um diretório temporário fora do
-repositório, com a entrada e o que ele devolveu. Faça um por suspeita e não sonde mais nada. Uma
+repositório, com a entrada e o que ele devolveu. Não sonde mais nada. Uma
 suspeita que nenhum probe confirmou, um teste fraco e qualquer coisa menor é nota.
 
 Não mude o código, não faça commit e não mude os dados do app rodando nem nada fora do repositório,
@@ -64,7 +64,7 @@ Depois, escreva a linha `**Fix pass:**` no `plan.md`, quando houver um, e faça 
 
 Quem registra que a passada aconteceu é a linha, não um commit posterior; assim, uma revisão vazia também se encerra. Ela ainda termina com a construção em commit e a árvore limpa, incluindo o que o navegador do revisor deixou para trás.
 
-Um achado em que a tela se afasta de uma captura vinculante, ou seja, toda linha `differs` do inventário, não é seu para manter: a captura é do usuário (regra 3). Corrija-o nesta passada ou, quando a correção exigir uma decisão (outro layout, mudança em uma tela compartilhada), pergunte ao usuário. Nunca o deixe como está com uma justificativa sua. Antes do commit, abra cada estado corrigido no tamanho da captura e confira de novo as linhas dele: uma correção que move um elemento costuma mover os vizinhos.
+Um achado em que a tela se afasta de uma captura vinculante, ou seja, toda linha `differs` do inventário, não é seu para manter: a captura é do usuário (regra 3). Corrija-o nesta passada ou, quando a correção exigir uma decisão (outro layout, mudança em uma tela compartilhada), pergunte ao usuário. Nunca o deixe como está com uma justificativa sua. Antes do commit, abra cada estado corrigido no tamanho da captura e confira você mesmo, mais uma vez, as linhas do inventário desse estado: uma correção que move um elemento costuma mover os vizinhos.
 
 Qualquer outro achado que seja decisão de produto vai para o usuário. Um achado do qual você discorda fica como está, com o seu motivo no relatório. Não há segunda revisão.
 

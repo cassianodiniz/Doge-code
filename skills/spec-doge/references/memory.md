@@ -17,7 +17,7 @@ As decisões que restringem funcionalidades futuras sobrevivem à sessão em `.s
 
 Edite apenas o corpo de `## Decisions`; sobrescrever o arquivo perde o registro. Onde o repositório já mantém ADRs ou um registro de decisões, acrescente lá e não comece um segundo.
 
-Uma decisão pertence a este arquivo quando uma funcionalidade futura precisa se adequar a ela: uma convenção, um padrão, uma restrição. Escreva-a quando a escolha é feita. Uma resposta que se afasta de uma fonte vinculante também é uma decisão: a coluna Decision diz o que o produto mostra no lugar, a coluna Rationale cita a pergunta e a opção escolhida, e as linhas de `## Differences from the source` do plano citam o id. Uma porta de `Landing` que vai além da funcionalidade ganha uma linha em cada lugar: a forma em `Landing`, a restrição aqui.
+Uma decisão pertence a este arquivo quando uma funcionalidade futura precisa se adequar a ela: uma convenção, um padrão, uma restrição. Escreva-a quando a escolha é feita. Uma resposta que se afasta de uma fonte vinculante também é uma decisão: a coluna Decision diz o que o produto mostra no lugar, a coluna Rationale transcreve literalmente a pergunta e a opção escolhida, e as linhas de `## Differences from the source` do plano citam o id. Uma porta de `Landing` que vai além da funcionalidade ganha uma linha em cada lugar: a forma em `Landing`, a restrição aqui.
 
 Todo `AD-NNN` com status `active` restringe o trabalho. Adeque-se, ou acrescente uma entrada que o substitua (mude o status da linha antiga para `superseded by AD-NNN`) e diga por quê.
 

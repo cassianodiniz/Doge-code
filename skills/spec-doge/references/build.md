@@ -18,7 +18,7 @@ Uma escolha sua que dura mais que esta funcionalidade é um `AD-NNN` em `.specs/
 
 ## Fatia por fatia
 
-Construa as fatias do plano uma por vez. Uma fatia atravessa todas as camadas de que o resultado dela precisa: a rota, a regra na camada testada, os testes e a tela. Ela está pronta quando os testes estão verdes, uma pessoa consegue fazer aquilo no app rodando (quando há tela) e o commit foi feito. Só então vem a próxima.
+Construa as fatias do plano uma por vez. Uma fatia atravessa todas as camadas de que o resultado dela precisa: a rota, a regra na camada testada, os testes dessa regra e a tela. Ela está pronta quando os testes da fatia estão verdes, uma pessoa consegue fazer aquilo no app rodando (quando há tela) e o commit foi feito. Só então vem a próxima.
 
 A S1 vem primeiro e continua fina: o caminho mais curto que um usuário consegue percorrer de ponta a ponta, a primeira versão mínima que funciona inteira (tracer bullet). Ela põe em uso real o contrato entre as camadas (o formato da API contra a tela que a lê) antes que algo seja empilhado sobre ele, enquanto um formato errado ainda é barato de mudar. Alargue a partir daí, uma fatia por passada.
 
@@ -28,7 +28,7 @@ Não construa uma camada para todas as fatias e, depois dela, a camada seguinte.
 
 Escreva cada teste a partir de um critério e do valor concreto dele, não a partir da implementação (regra 2). Cada regra que o `Shape` põe na camada testada tem um teste que falharia se a regra estivesse errada: os dois lados de um filtro, um empate em uma ordenação, uma correspondência no meio de uma string. Testes extras são bem-vindos.
 
-Os testes de cada fatia ficam verdes antes do commit dela. Antes do último commit, rode os comandos do próprio repositório para testes, para build ou checagem de tipos e para lint: os que os scripts, o CI ou o `AGENTS.md` dele indicam. Um comando que já estava vermelho antes de qualquer mudança não é seu para corrigir: avise o usuário e diga isso no relatório.
+Os testes de cada fatia devem ser executados e passar antes do commit dela. Antes do último commit, rode os comandos do próprio repositório para testes, para build ou checagem de tipos e para lint: os que os scripts, o CI ou o `AGENTS.md` dele indicam. Um comando que já estava vermelho antes de qualquer mudança não é seu para corrigir: avise o usuário e diga isso no relatório.
 
 ## Telas
 
